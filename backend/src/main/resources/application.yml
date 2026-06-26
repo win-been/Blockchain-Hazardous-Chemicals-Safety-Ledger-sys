@@ -1,0 +1,33 @@
+server:
+  port: 18080
+
+spring:
+  application:
+    name: farm-trace-backend
+  datasource:
+    url: jdbc:mysql://localhost:3306/farm_trace?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+mybatis-plus:
+  mapper-locations: classpath*:mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+jwt:
+  secret: FarmTraceSecretKey2025VeryLongSecretKeyForSecurity
+  expiration: 86400000
+
+webase:
+  front-url: http://192.168.58.131:5002
+  group-id: group0
+  user-address: "0x7b1bb0dc2db5207bfba4409163d767dec6766ed8"
+  contract-name: FarmTrace
+  contract-address: "0xfcfc566d615029e89fc670fcfec3786a69e2a1a5"
+
+logging:
+  level:
+    root: INFO
+    com.farm.trace: DEBUG
